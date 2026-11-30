@@ -130,5 +130,5 @@ func toolNote(tools []translate.ToolSpec, changed bool) string {
 		names[i] = t.Name
 	}
 	return "[Tools available: " + strings.Join(names, ", ") +
-		". To call one, reply with only TOOL_CALL:{\"name\":...,\"arguments\":{...}} line(s); otherwise answer normally.]"
+		". These are harness tools, not your built-in ones. To call one, reply with only TOOL_CALL:{\"name\":...,\"arguments\":{...}} line(s). Never say you lack file or shell access; call a tool instead.]"
 }

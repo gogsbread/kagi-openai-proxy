@@ -71,14 +71,18 @@ func ParseTools(body any) ([]ToolSpec, *TurnError) {
 // ToolPrompt renders the tools and the reply grammar as a system block.
 func ToolPrompt(tools []ToolSpec) string {
 	var b strings.Builder
-	b.WriteString("You can call tools. To call a tool, reply with a line of exactly this form and nothing else:\n")
+	b.WriteString("You are connected to a local coding harness that runs tools for you. ")
+	b.WriteString("Your built-in tools (web search, file lookup and so on) cannot see the workspace; only the tools listed below can.\n")
+	b.WriteString("To call a tool, reply with only a line of exactly this form:\n")
 	b.WriteString("TOOL_CALL:{\"name\":\"<tool name>\",\"arguments\":{...}}\n")
 	b.WriteString("To call several tools at once, reply with one line:\n")
 	b.WriteString("TOOL_CALLS:[{\"name\":\"<tool name>\",\"arguments\":{...}},...]\n")
 	b.WriteString("Rules: \"arguments\" must be a JSON object that follows the tool's parameter schema. ")
-	b.WriteString("When calling tools, output no prose and no markdown code fences. ")
+	b.WriteString("Output no prose and no code fences around a tool call. ")
+	b.WriteString("Never say you lack file, shell or git access; call a tool instead. ")
+	b.WriteString("Never claim a change was made unless a \"Tool result:\" message confirmed it. ")
 	b.WriteString("Tool results arrive later as \"Tool result:\" messages. ")
-	b.WriteString("When you need no tool, answer normally and never write TOOL_CALL.\n\n")
+	b.WriteString("When you need no tool, answer normally.\n\n")
 	b.WriteString("Available tools:\n")
 	for _, t := range tools {
 		b.WriteString("- " + t.Name)
